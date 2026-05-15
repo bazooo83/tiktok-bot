@@ -1,5 +1,21 @@
 nom = input("Comment tu t'appelles ? ")
-print("Bonjour " + nom + " !")
+
+# Check if this user has visited before by looking for their session file
+# "os.path.exists()" returns True if the file is found, False if not
+import os
+
+nom_fichier = nom + "_session.txt"
+
+if os.path.exists(nom_fichier):
+    print("\nBienvenue de retour, " + nom + " ! 🎉")
+    print("Voici ta dernière session :\n")
+    # "r" means read mode — opens the file and lets us read its contents
+    with open(nom_fichier, "r") as fichier:
+        contenu = fichier.read()  # reads the entire file as a string
+    print(contenu)
+else:
+    print("Bonjour " + nom + " ! C'est ta première visite 👋")
+
 print("Tape 'quitter' pour arrêter le bot.\n")
 
 # Counters — they start at zero and go up each time the user picks an option
