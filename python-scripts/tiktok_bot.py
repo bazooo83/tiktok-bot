@@ -18,17 +18,36 @@ while True:
         print("Cool ! On va booster tes likes !")
     elif action == "quitter":
         print("\nAu revoir " + nom + " ! À bientôt 👋")
-        print("--- Résumé de ta session ---")
-        print("Abonnés demandés :", compteur_abonnes, "fois")
-        print("Likes demandés   :", compteur_likes, "fois")
+
         total = compteur_abonnes + compteur_likes
-        print("Total de requêtes:", total)
+
         if compteur_abonnes > compteur_likes:
-            print("Tu préfères les abonnés !")
+            preference = "Tu préfères les abonnés !"
         elif compteur_likes > compteur_abonnes:
-            print("Tu préfères les likes !")
+            preference = "Tu préfères les likes !"
         else:
-            print("Tu aimes autant les abonnés que les likes !")
+            preference = "Tu aimes autant les abonnés que les likes !"
+
+        # Build the summary as a single block of text
+        resume = (
+            "--- Résumé de ta session ---\n"
+            "Utilisateur       : " + nom + "\n"
+            "Abonnés demandés  : " + str(compteur_abonnes) + " fois\n"
+            "Likes demandés    : " + str(compteur_likes) + " fois\n"
+            "Total de requêtes : " + str(total) + "\n"
+            + preference + "\n"
+        )
+
+        # Print the summary to the screen
+        print(resume)
+
+        # Save the summary to a file
+        # "w" means write mode — creates the file if it doesn't exist, overwrites if it does
+        nom_fichier = nom + "_session.txt"
+        with open(nom_fichier, "w") as fichier:
+            fichier.write(resume)
+
+        print("Résumé sauvegardé dans '" + nom_fichier + "' !")
         break  # "break" exits the loop
     else:
         print("Je comprends pas encore, je suis un bébé bot !")

@@ -1,0 +1,6 @@
+--- Résumé de ta session ---
+Utilisateur       : Marie
+Abonnés demandés  : 2 fois
+Likes demandés    : 1 fois
+Total de requêtes : 3
+Tu préfères les abonnés !
