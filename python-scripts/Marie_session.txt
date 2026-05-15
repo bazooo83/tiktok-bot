@@ -2,6 +2,7 @@
 Utilisateur           : Marie
 Abonnés demandés      : 0 fois
 Likes demandés        : 0 fois
-Commentaires aidés    : 1 fois
+Commentaires aidés    : 0 fois
+Légendes générées     : 1 fois
 Total de requêtes     : 1
 Tu aimes autant les abonnés que les likes !
