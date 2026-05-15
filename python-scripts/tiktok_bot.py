@@ -19,6 +19,21 @@ SYSTEM_PROMPT = (
     "Tu réponds toujours en français."
 )
 
+# Prompt for suggesting trending video ideas on a topic
+TENDANCE_PROMPT = (
+    "Tu es un stratégiste de contenu TikTok. "
+    "À partir d'un sujet donné, propose exactement 3 idées de vidéos TikTok tendance en français. "
+    "Chaque idée doit être originale, accrocheuse, et adaptée au format court de TikTok. "
+    "Format de réponse (respecte exactement ce format) :\n"
+    "Idée 1 : <titre court et accrocheur>\n"
+    "→ <description en 1 phrase de ce que montre la vidéo>\n\n"
+    "Idée 2 : <titre court et accrocheur>\n"
+    "→ <description en 1 phrase de ce que montre la vidéo>\n\n"
+    "Idée 3 : <titre court et accrocheur>\n"
+    "→ <description en 1 phrase de ce que montre la vidéo>\n\n"
+    "Sujet : "
+)
+
 # Prompt for generating captions with hashtags
 VIBE_PROMPT = (
     "Tu es un expert en marketing TikTok. "
@@ -45,13 +60,14 @@ if os.path.exists(nom_fichier):
 else:
     print("Bonjour " + nom + " ! C'est ta première visite 👋")
 
-print("Commandes : 'abonnés', 'likes', 'commenter', 'vibe', ou 'quitter'\n")
+print("Commandes : 'abonnés', 'likes', 'commenter', 'vibe', 'tendance', ou 'quitter'\n")
 
 # Counters
 compteur_abonnes = 0
 compteur_likes = 0
 compteur_commentaires = 0
 compteur_vibes = 0
+compteur_tendances = 0
 
 # The main loop
 while True:
@@ -96,10 +112,25 @@ while True:
         except Exception as e:
             print("Erreur avec Gemini : " + str(e))
 
+    elif action == "tendance":
+        # Ask for the topic
+        sujet = input("Sur quel sujet veux-tu des idées de vidéos ? ")
+
+        print("Gemini cherche des idées tendance... 🔥")
+        try:
+            reponse = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=TENDANCE_PROMPT + sujet
+            )
+            print("\n" + reponse.text)
+            compteur_tendances = compteur_tendances + 1
+        except Exception as e:
+            print("Erreur avec Gemini : " + str(e))
+
     elif action == "quitter":
         print("\nAu revoir " + nom + " ! À bientôt 👋")
 
-        total = compteur_abonnes + compteur_likes + compteur_commentaires + compteur_vibes
+        total = compteur_abonnes + compteur_likes + compteur_commentaires + compteur_vibes + compteur_tendances
 
         if compteur_abonnes > compteur_likes:
             preference = "Tu préfères les abonnés !"
@@ -115,6 +146,7 @@ while True:
             "Likes demandés        : " + str(compteur_likes) + " fois\n"
             "Commentaires aidés    : " + str(compteur_commentaires) + " fois\n"
             "Légendes générées     : " + str(compteur_vibes) + " fois\n"
+            "Idées tendance        : " + str(compteur_tendances) + " fois\n"
             "Total de requêtes     : " + str(total) + "\n"
             + preference + "\n"
         )
