@@ -47,3 +47,26 @@ print()
 # input() pauses the program and waits for the user to type something
 user_name = input("What is your name? ")
 print("Nice to meet you,", user_name + "!")
+print()
+
+# --- IF / ELSE ---
+# if/else lets your program make decisions
+user_age = int(input("How old are you? "))  # int() converts text to a number
+
+if user_age < 13:
+    print("You're a kid — great time to start learning Python!")
+elif user_age < 18:
+    print("You're a teenager — Python is an awesome skill to have!")
+elif user_age < 65:
+    print("You're an adult — Python can supercharge your career!")
+else:
+    print("It's never too late to learn Python!")
+
+# A simple even/odd check
+print()
+number = int(input("Pick a number: "))
+
+if number % 2 == 0:
+    print(number, "is even.")
+else:
+    print(number, "is odd.")
