@@ -70,3 +70,34 @@ if number % 2 == 0:
     print(number, "is even.")
 else:
     print(number, "is odd.")
+print()
+
+# --- FUNCTIONS ---
+# A function is a reusable block of code you give a name to.
+# Define it once with "def", then call it as many times as you like.
+
+def greet(person_name):
+    print("Hello,", person_name + "! Great to see you.")
+
+def add(a, b):
+    result = a + b
+    return result  # "return" sends a value back to whoever called the function
+
+def is_even(n):
+    if n % 2 == 0:
+        return True
+    else:
+        return False
+
+# Calling our functions
+greet("Alice")
+greet("Bob")
+
+total = add(3, 7)
+print("3 + 7 =", total)
+
+for n in range(1, 6):
+    if is_even(n):
+        print(n, "is even")
+    else:
+        print(n, "is odd")
