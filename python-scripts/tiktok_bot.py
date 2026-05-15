@@ -1,41 +1,77 @@
+import os
+from google import genai
+
+# --- SETUP GEMINI ---
+# Load the API key from the environment (stored securely in Replit Secrets)
+api_key = os.environ.get("GEMINI_API_KEY")
+if not api_key:
+    print("Erreur : la clé GEMINI_API_KEY est introuvable.")
+    print("Assure-toi de l'avoir ajoutée dans les secrets Replit.")
+    exit()
+
+client = genai.Client(api_key=api_key)
+
+# Give the AI a TikTok personality
+SYSTEM_PROMPT = (
+    "Tu es un assistant TikTok sympa et motivant. "
+    "Tu aides les créateurs à répondre aux commentaires de leur audience. "
+    "Tes réponses sont courtes (1-2 phrases max), positives, et adaptées au style TikTok. "
+    "Tu réponds toujours en français."
+)
+
 nom = input("Comment tu t'appelles ? ")
 
-# Check if this user has visited before by looking for their session file
-# "os.path.exists()" returns True if the file is found, False if not
-import os
-
+# Check if this user has visited before
 nom_fichier = nom + "_session.txt"
 
 if os.path.exists(nom_fichier):
     print("\nBienvenue de retour, " + nom + " ! 🎉")
     print("Voici ta dernière session :\n")
-    # "r" means read mode — opens the file and lets us read its contents
     with open(nom_fichier, "r") as fichier:
-        contenu = fichier.read()  # reads the entire file as a string
+        contenu = fichier.read()
     print(contenu)
 else:
     print("Bonjour " + nom + " ! C'est ta première visite 👋")
 
-print("Tape 'quitter' pour arrêter le bot.\n")
+print("Commandes : 'abonnés', 'likes', 'commenter', ou 'quitter'\n")
 
-# Counters — they start at zero and go up each time the user picks an option
+# Counters
 compteur_abonnes = 0
 compteur_likes = 0
+compteur_commentaires = 0
 
-# The loop keeps running until the user types 'quitter'
+# The main loop
 while True:
-    action = input("Tu veux des abonnés, des likes, ou quitter ? ")
+    action = input("Que veux-tu faire ? ")
 
     if action == "abonnés":
-        compteur_abonnes = compteur_abonnes + 1  # add 1 to the abonnés counter
+        compteur_abonnes = compteur_abonnes + 1
         print("Super ! On va chercher des abonnés pour toi !")
+
     elif action == "likes":
-        compteur_likes = compteur_likes + 1      # add 1 to the likes counter
+        compteur_likes = compteur_likes + 1
         print("Cool ! On va booster tes likes !")
+
+    elif action == "commenter":
+        # Ask what comment they want to reply to
+        commentaire = input("Quel commentaire veux-tu que je t'aide à répondre ? ")
+
+        print("Gemini réfléchit... ⏳")
+        try:
+            # Send the comment to Gemini with the system prompt
+            reponse = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=SYSTEM_PROMPT + "\n\nCommentaire reçu : " + commentaire
+            )
+            print("Réponse suggérée : " + reponse.text)
+            compteur_commentaires = compteur_commentaires + 1
+        except Exception as e:
+            print("Erreur avec Gemini : " + str(e))
+
     elif action == "quitter":
         print("\nAu revoir " + nom + " ! À bientôt 👋")
 
-        total = compteur_abonnes + compteur_likes
+        total = compteur_abonnes + compteur_likes + compteur_commentaires
 
         if compteur_abonnes > compteur_likes:
             preference = "Tu préfères les abonnés !"
@@ -44,28 +80,26 @@ while True:
         else:
             preference = "Tu aimes autant les abonnés que les likes !"
 
-        # Build the summary as a single block of text
         resume = (
             "--- Résumé de ta session ---\n"
-            "Utilisateur       : " + nom + "\n"
-            "Abonnés demandés  : " + str(compteur_abonnes) + " fois\n"
-            "Likes demandés    : " + str(compteur_likes) + " fois\n"
-            "Total de requêtes : " + str(total) + "\n"
+            "Utilisateur           : " + nom + "\n"
+            "Abonnés demandés      : " + str(compteur_abonnes) + " fois\n"
+            "Likes demandés        : " + str(compteur_likes) + " fois\n"
+            "Commentaires aidés    : " + str(compteur_commentaires) + " fois\n"
+            "Total de requêtes     : " + str(total) + "\n"
             + preference + "\n"
         )
 
-        # Print the summary to the screen
         print(resume)
 
-        # Save the summary to a file
-        # "w" means write mode — creates the file if it doesn't exist, overwrites if it does
-        nom_fichier = nom + "_session.txt"
+        # Save summary to file
         with open(nom_fichier, "w") as fichier:
             fichier.write(resume)
 
         print("Résumé sauvegardé dans '" + nom_fichier + "' !")
-        break  # "break" exits the loop
+        break
+
     else:
         print("Je comprends pas encore, je suis un bébé bot !")
 
-    print()  # blank line between each round
+    print()
