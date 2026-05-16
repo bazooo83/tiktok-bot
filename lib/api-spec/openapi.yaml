@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: bot
+    description: TikTok bot AI operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,64 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /bot/reply:
+    post:
+      operationId: replyToComment
+      tags: [bot]
+      summary: Generate a reply to a TikTok comment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommentInput"
+      responses:
+        "200":
+          description: AI-generated reply
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BotResponse"
+
+  /bot/caption:
+    post:
+      operationId: generateCaption
+      tags: [bot]
+      summary: Generate a TikTok caption with hashtags
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IdeaInput"
+      responses:
+        "200":
+          description: AI-generated caption and hashtags
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BotResponse"
+
+  /bot/ideas:
+    post:
+      operationId: generateIdeas
+      tags: [bot]
+      summary: Generate trending TikTok video ideas for a topic
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TopicInput"
+      responses:
+        "200":
+          description: AI-generated video ideas
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BotResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +94,37 @@ components:
       required:
         - status
 
+    CommentInput:
+      type: object
+      required:
+        - comment
+      properties:
+        comment:
+          type: string
+          minLength: 1
+
+    IdeaInput:
+      type: object
+      required:
+        - idea
+      properties:
+        idea:
+          type: string
+          minLength: 1
+
+    TopicInput:
+      type: object
+      required:
+        - topic
+      properties:
+        topic:
+          type: string
+          minLength: 1
+
+    BotResponse:
+      type: object
+      required:
+        - text
+      properties:
+        text:
+          type: string
